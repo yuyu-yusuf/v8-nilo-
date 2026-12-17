@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="NILO is a prebiotic soda made in Egypt: no added sugar, real Egyptian flavours. Cans for you, cartons and pallets for your shelves."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23ff4f7b%22/%3E%3Ctext x=%2250%22 y=%2272%22 font-family=%22Impact,sans-serif%22 font-size=%2266%22 text-anchor=%22middle%22 fill=%22%230d0b1f%22%3EN%3C/text%3E%3C/svg%3E">
+<title>NILO — Prebiotic soda made in Egypt</title>
+<meta name="theme-color" content="#0d0b1f"><meta property="og:type" content="website"><meta property="og:site_name" content="NILO"><meta property="og:title" content="NILO — Prebiotic soda made in Egypt"><meta property="og:description" content="NILO is a prebiotic soda made in Egypt: no added sugar, real Egyptian flavours. Cans for you, cartons and pallets for your shelves."><meta name="twitter:card" content="summary"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:wght@400;600&family=Poppins:wght@400;600&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body data-page="home">
+<header id="nav"></header>
+<main>
+<section class="hero"><div><h1>Drink the fizz.<br>Feel good.</h1>
+<p>No added sugar, real Egyptian flavours and prebiotic fibre for your gut. In cans for you, in cartons and pallets for your shelves.</p>
+<p><a class="btn" href="shop.html#retail">Buy cans</a> <a class="btn alt" href="shop.html#wholesale">Wholesale prices</a></p></div>
+<!-- Hero cans carousel: the cans keep switching places (right → centre → left → back). Tap a side can to bring it
+     to the front, tap the front can to open that flavour. Stops while you point at it, and with reduced motion. -->
+<div class="cans hero-cans" data-flavour="mango">
+<div class="hc-stage"><button type="button" class="hc" data-hc="karkadeh" data-pos="right" style="--c:#ff4f7b" aria-label="Show Karkadeh"><img class="pimg" src="img/karkadeh.webp" alt="NILO Karkadeh can" width="700" height="986"></button><button type="button" class="hc" data-hc="mango" data-pos="center" style="--c:#ffb703" aria-label="Show Mango"><img class="pimg" src="img/mango.webp" alt="NILO Mango can" width="700" height="1093"></button><button type="button" class="hc" data-hc="lemon-mint" data-pos="left" style="--c:#2ec4a6" aria-label="Show Lemon Mint"><img class="pimg" src="img/lemon-mint.webp" alt="NILO Lemon Mint can" width="700" height="1031"></button><button type="button" class="hc" data-hc="guava" data-pos="back" style="--c:#b5d334" aria-label="Show Guava"><img class="pimg" src="img/guava.webp" alt="NILO Guava can" width="700" height="969"></button></div>
+<div class="hc-bar"><a class="hc-name" href="products.html#mango"><span class="dot"></span><b>Mango</b><span class="hc-tag">Summer in a can.</span></a>
+<button type="button" class="hc-pause" aria-pressed="false" aria-label="Pause"><span aria-hidden="true"></span></button></div>
+</div></section>
+<!-- Flavour chapters (scroll moment): one can at a time; each next can is uncovered from below as you scroll.
+     Without script, on short screens and with reduced motion it stays a simple grid of four. -->
+<!-- FLAVOURS: a glowing line draws itself down the page as you scroll, past each can,
+     and takes the colour of the flavour on screen (script.js, section 11) -->
+<section class="flow" id="flavours" aria-labelledby="flow-h">
+<h2 id="flow-h" class="flow-h">Four flavours, one fizz</h2>
+<svg class="flow-line" aria-hidden="true"><path class="glow"></path><path class="line"></path></svg>
+<article class="stop" style="--g:#ff4f7b" data-colour="#ff4f7b">
+<a class="stop-pic" href="products.html#karkadeh" tabindex="-1" aria-hidden="true"><img class="pimg" src="img/karkadeh.webp" alt="" width="700" height="986" loading="lazy"></a>
+<div class="stop-text">
+<span class="ch-n" aria-hidden="true">01</span>
+<h3>Karkadeh</h3>
+<p class="ch-tag">Hibiscus, ice cold.</p>
+<p class="ch-serve">Over ice with a slice of lemon.</p>
+<a class="btn ch-btn" href="products.html#karkadeh">See the flavour</a>
+</div>
+</article>
+<article class="stop" style="--g:#ffb703" data-colour="#ffb703">
+<a class="stop-pic" href="products.html#mango" tabindex="-1" aria-hidden="true"><img class="pimg" src="img/mango.webp" alt="" width="700" height="1093" loading="lazy"></a>
+<div class="stop-text">
+<span class="ch-n" aria-hidden="true">02</span>
+<h3>Mango</h3>
+<p class="ch-tag">Summer in a can.</p>
+<p class="ch-serve">Very cold, straight from the fridge.</p>
+<a class="btn ch-btn" href="products.html#mango">See the flavour</a>
+</div>
+</article>
+<article class="stop" style="--g:#2ec4a6" data-colour="#2ec4a6">
+<a class="stop-pic" href="products.html#lemon-mint" tabindex="-1" aria-hidden="true"><img class="pimg" src="img/lemon-mint.webp" alt="" width="700" height="1031" loading="lazy"></a>
+<div class="stop-text">
+<span class="ch-n" aria-hidden="true">03</span>
+<h3>Lemon Mint</h3>
+<p class="ch-tag">Fresh and sparkling.</p>
+<p class="ch-serve">With crushed ice on a hot afternoon.</p>
+<a class="btn ch-btn" href="products.html#lemon-mint">See the flavour</a>
+</div>
+</article>
+<article class="stop" style="--g:#b5d334" data-colour="#b5d334">
+<a class="stop-pic" href="products.html#guava" tabindex="-1" aria-hidden="true"><img class="pimg" src="img/guava.webp" alt="" width="700" height="969" loading="lazy"></a>
+<div class="stop-text">
+<span class="ch-n" aria-hidden="true">04</span>
+<h3>Guava</h3>
+<p class="ch-tag">Sweet and very Egyptian.</p>
+<p class="ch-serve">Chilled, no ice needed.</p>
+<a class="btn ch-btn" href="products.html#guava">See the flavour</a>
+</div>
+</article>
+<p class="ch-more"><a class="btn alt" href="products.html">Explore every flavour</a></p>
+</section>
+<!-- Statement (scroll moment): the words light up one by one as they cross the middle of the screen -->
+<section class="statement" data-moment="word-highlight" aria-label="NILO in one sentence">
+<p class="stmt" data-light><em>No added sugar.</em> 6 g of prebiotic fibre in every can, between 20 and 35 calories, and the flavours you grew up with in Egypt.</p>
+</section>
+<!-- WHERE TO FIND NILO: the kinds of places and areas we are heading to -->
+<section class="where" aria-labelledby="where-h">
+<h2 id="where-h" class="where-k">Coming soon to</h2>
+<p class="where-list"><span>Supermarkets</span><span>Kiosks</span><span>Cafés</span><span>Delivery apps</span></p>
+<p class="where-areas">Zamalek · New Cairo · Sheikh Zayed · Maadi · Heliopolis</p>
+<a class="btn alt" href="contact.html#ask">Ask your shop for NILO</a>
+</section>
+<section class="b2b"><div class="in"><div><h2>Stock NILO in your supermarket</h2>
+<p>Order by the carton, the shelf pack or the full pallet. Prices drop as you order more, and we deliver across Cairo and Giza.</p>
+<a class="btn" href="shop.html#wholesale">See carton and pallet prices</a></div>
+<div class="packs"><img class="wh-img" src="img/warehouse.webp" alt="NILO cartons and cans on a pallet in a warehouse" width="1200" height="800" loading="lazy"></div></div></section>
+<section class="reviews"><div class="rv-head"><h2>What people say</h2><div class="rv-avg" id="rv-avg"></div></div>
+<p class="note">Sample reviews for this student project.</p>
+<div class="rv-grid" id="rv-grid"></div>
+<!-- The review form opens when you tap the button -->
+<details class="rv-open"><summary class="btn alt">Tried NILO? Leave a review</summary>
+<form class="rv-form" onsubmit="addReview(event)">
+<div class="stars" role="group" aria-label="Your rating"><button type="button" data-n="1" aria-label="1 star">★</button><button type="button" data-n="2" aria-label="2 stars">★</button><button type="button" data-n="3" aria-label="3 stars">★</button><button type="button" data-n="4" aria-label="4 stars">★</button><button type="button" data-n="5" aria-label="5 stars">★</button></div>
+<input name="name" placeholder="Your name and area" aria-label="Your name and area" maxlength="60" required><textarea name="text" rows="3" placeholder="What did you think?" aria-label="What did you think?" maxlength="500" required></textarea>
+<button class="btn" type="submit">Post review</button><p id="rv-msg" role="status" style="color:var(--mint);font-weight:600;margin:0"></p></form>
+</details></section>
+</main>
+<footer id="ft"></footer>
+<script src="translations.js"></script><script src="script.js"></script></body></html>

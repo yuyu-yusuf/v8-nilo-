@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Contact NILO for orders, wholesale quotes and partnerships."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23ff4f7b%22/%3E%3Ctext x=%2250%22 y=%2272%22 font-family=%22Impact,sans-serif%22 font-size=%2266%22 text-anchor=%22middle%22 fill=%22%230d0b1f%22%3EN%3C/text%3E%3C/svg%3E">
+<title>NILO — Contact</title>
+<meta name="theme-color" content="#0d0b1f"><meta property="og:type" content="website"><meta property="og:site_name" content="NILO"><meta property="og:title" content="NILO — Contact"><meta property="og:description" content="Contact NILO for orders, wholesale quotes and partnerships."><meta name="twitter:card" content="summary"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:wght@400;600&family=Poppins:wght@400;600&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body data-page="contact">
+<header id="nav"></header>
+<main class="ct"><div class="info"><h1>Say hello</h1><p>Questions, orders or ideas? Supermarkets and suppliers: tell us what you need and we will send a quote.</p>
+<p><b>Cairo, Egypt</b></p><p><b><a href="mailto:hello@nilo.eg">hello@nilo.eg</a></b></p><p><b>@nilo.soda</b></p></div>
+<form class="fm" id="contact-form" action="https://formspree.io/f/xzegekny" method="POST" onsubmit="send(event)">
+<input type="hidden" name="_subject" id="subject" value="Customer message">
+<label>I am contacting you as<select name="contact_type" id="who">
+<option value="A customer" selected>A customer</option>
+<option value="A supermarket or retailer">A supermarket or retailer</option>
+<option value="A supplier or distributor">A supplier or distributor</option>
+<option value="A café or restaurant">A café or restaurant</option>
+</select></label>
+<div class="two">
+<label>Your name<input name="name" autocomplete="name" required></label>
+<label>Email<input type="email" name="email" autocomplete="email" required></label>
+</div>
+<!-- Business details: shown only when a business is chosen above (script.js, section 5) -->
+<div class="biz" id="biz" hidden>
+<div class="two">
+<label>Company<input name="company" autocomplete="organization" data-biz-required></label>
+<label>Phone<input type="tel" name="phone" autocomplete="tel" data-biz-required></label>
+</div>
+<div class="two">
+<label>Delivery area<input name="area" placeholder="Zamalek, New Cairo..."></label>
+<label>What would you like to order?<select name="order_size">
+<option value="1 to 10 cartons">1 to 10 cartons</option>
+<option value="A shelf pack or more">A shelf pack or more</option>
+<option value="Half pallet">Half pallet</option>
+<option value="Full pallet or monthly orders">Full pallet or monthly orders</option>
+<option value="Just a question">Just a question</option>
+</select></label>
+</div>
+</div>
+<label>Message<textarea name="message" id="msg" rows="4" placeholder="How can we help?" required></textarea></label>
+<button class="btn" type="submit">Send message</button>
+<p id="form-msg" role="status"></p>
+</form></main>
+<footer id="ft"></footer>
+<script src="translations.js"></script><script src="script.js"></script></body></html>

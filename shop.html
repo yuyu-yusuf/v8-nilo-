@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Order NILO by the can, the carton, the shelf pack or the pallet. Delivery across Cairo and Giza."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23ff4f7b%22/%3E%3Ctext x=%2250%22 y=%2272%22 font-family=%22Impact,sans-serif%22 font-size=%2266%22 text-anchor=%22middle%22 fill=%22%230d0b1f%22%3EN%3C/text%3E%3C/svg%3E">
+<title>NILO — Shop</title>
+<meta name="theme-color" content="#0d0b1f"><meta property="og:type" content="website"><meta property="og:site_name" content="NILO"><meta property="og:title" content="NILO — Shop"><meta property="og:description" content="Order NILO by the can, the carton, the shelf pack or the pallet. Delivery across Cairo and Giza."><meta name="twitter:card" content="summary"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:wght@400;600&family=Poppins:wght@400;600&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body data-page="shop">
+<header id="nav"></header>
+<main><div class="shophead"><h1>Order NILO</h1>
+<p>Cartons and pallets for supermarkets and suppliers, single cans for everyone else. Every can is 330 ml with no added sugar and prebiotic fibre.</p></div>
+<!-- Who is shopping? Only one side shows at a time (script.js, "Shop switch") -->
+<div class="mode" role="group" aria-label="Who is shopping?">
+<button type="button" data-mode="me" aria-pressed="true"><span aria-hidden="true">🥤</span> For me<small>Single cans</small></button>
+<button type="button" data-mode="shop" aria-pressed="false"><span aria-hidden="true">🏪</span> For my shop<small>Cartons and pallets</small></button>
+</div>
+<div class="perks"><span>Delivery across Cairo and Giza</span><span>Invoice for every order</span><span>Mix flavours inside a carton</span></div>
+<section class="wh" id="wholesale"><h2>Wholesale packs</h2>
+<p>Bigger orders cost less per can. Add packs to your cart, then send the order request. We confirm flavours and delivery by phone.</p>
+<img class="wh-banner" src="img/warehouse.webp" alt="NILO cartons on a pallet next to Karkadeh, Mango and Lemon Mint cans" width="1200" height="800"><!-- Packs story (scroll moment): the section holds while the order grows from a carton to a full pallet
+     and the price per can drops. Without script, on short screens and with reduced motion: the grid of four cards. -->
+<div class="packs-story" data-moment="pinned-chapters"><div class="ps-pin">
+<ol class="ps-steps" aria-hidden="true"><li><b>36</b><span>Carton</span></li><li><b>33</b><span>Shelf pack</span></li><li><b>30</b><span>Half pallet</span></li><li><b>27</b><span>Full pallet</span></li></ol>
+<div class="packs-grid"><div class="pk"><div class="art"><div class="pallet" style="font-size:11px"><div class="carton "><span><b>24</b>cans</span></div></div></div><h3>Carton</h3><p style="margin:0;color:var(--mut)">24 cans, one flavour or mixed</p>
+<ul><li>Ideal for cafés and small shops</li><li>Free delivery over 5,000 EGP</li></ul><div class="pr">864 EGP <small>36 EGP per can</small></div>
+<button class="btn alt add" data-name="Carton (24 cans)" data-price="864">Add to cart</button></div><div class="pk best"><span class="tag">Most ordered</span><div class="art"><div class="pallet" style="font-size:11px"><div class="carton s2"><span><b>240</b>cans</span></div></div></div><h3>Shelf pack</h3><p style="margin:0;color:var(--mut)">10 cartons, 240 cans</p>
+<ul><li>Good for a supermarket first order</li><li>Choose your flavour split</li><li>Free delivery in Cairo and Giza</li></ul><div class="pr">7,920 EGP <small>33 EGP per can</small></div>
+<button class="btn alt add" data-name="Shelf pack (240 cans)" data-price="7920">Add to cart</button></div><div class="pk"><div class="art"><div class="pallet" style="font-size:11px"><div class="carton s3"><span><b>1200</b>cans</span></div></div></div><h3>Half pallet</h3><p style="margin:0;color:var(--mut)">50 cartons, 1,200 cans</p>
+<ul><li>For supermarket branches and distributors</li><li>Delivered on a pallet</li></ul><div class="pr">36,000 EGP <small>30 EGP per can</small></div>
+<button class="btn alt add" data-name="Half pallet (1,200 cans)" data-price="36000">Add to cart</button></div><div class="pk best"><span class="tag">Best price</span><div class="art"><div class="pallet" style="font-size:11px"><div class="carton s3"><span><b>2400</b>cans</span></div></div></div><h3>Full pallet</h3><p style="margin:0;color:var(--mut)">100 cartons, 2,400 cans</p>
+<ul><li>Best price per can</li><li>For chains and suppliers</li><li>Invoice and credit terms on request</li></ul><div class="pr">64,800 EGP <small>27 EGP per can</small></div>
+<button class="btn alt add" data-name="Full pallet (2,400 cans)" data-price="64800">Add to cart</button></div></div></div></div>
+<div class="tiers" tabindex="0" role="region" aria-label="Price per can by pack size"><table><tr><th>Pack</th><th>Cans</th><th>Price per can</th><th>You save vs. retail</th></tr>
+<tr><td>Carton</td><td>24</td><td>36 EGP</td><td>20%</td></tr><tr><td>Shelf pack</td><td>240</td><td>33 EGP</td><td>27%</td></tr>
+<tr><td>Half pallet</td><td>1,200</td><td>30 EGP</td><td>33%</td></tr><tr><td>Full pallet</td><td>2,400</td><td>27 EGP</td><td>40%</td></tr></table></div>
+<div class="calc"><h3>Work out your order</h3><label>How many cans do you need? <input id="calc-n" type="number" min="1" max="24000" step="1" value="500"></label>
+<p id="calc-out" aria-live="polite"></p><button class="btn alt add" id="calc-add" data-name="" data-price="0">Add this order to cart</button></div><p class="note">Need a different quantity, private label or a standing monthly order? <a href="contact.html">Ask for a quote</a>.</p></section>
+<section class="retail" id="retail"><h2>Single cans</h2><div class="grid4">
+<div class="prod"><img class="pimg" src="img/karkadeh.webp" alt="NILO Karkadeh can" width="700" height="986" loading="lazy"><h3>Karkadeh</h3><p>Hibiscus, a little tart.</p><p class="pr">45 EGP</p><p class="mini-macros" data-flavour="karkadeh"></p><button class="add" data-name="Karkadeh can" data-price="45">Add to cart</button></div><div class="prod"><img class="pimg" src="img/mango.webp" alt="NILO Mango can" width="700" height="1093" loading="lazy"><h3>Mango</h3><p>Summer in a can.</p><p class="pr">45 EGP</p><p class="mini-macros" data-flavour="mango"></p><button class="add" data-name="Mango can" data-price="45">Add to cart</button></div>
+<div class="prod"><img class="pimg" src="img/lemon-mint.webp" alt="NILO Lemon Mint can" width="700" height="1031" loading="lazy"><h3>Lemon Mint</h3><p>Fresh and sparkling.</p><p class="pr">45 EGP</p><p class="mini-macros" data-flavour="lemon-mint"></p><button class="add" data-name="Lemon Mint can" data-price="45">Add to cart</button></div><div class="prod"><img class="pimg" src="img/guava.webp" alt="NILO Guava can" width="700" height="969" loading="lazy"><h3>Guava</h3><p>Sweet and very Egyptian.</p><p class="pr">45 EGP</p><p class="mini-macros" data-flavour="guava"></p><button class="add" data-name="Guava can" data-price="45">Add to cart</button></div></div></section>
+<section class="cartbox" id="cart"><h2>Your cart</h2><div id="cart-items"></div>
+<p class="tot">Total: <span id="cart-total">0</span> EGP</p>
+<form class="fm checkout" action="https://formspree.io/f/xzegekny" method="POST" onsubmit="checkout(event)"><h3>Where should we deliver?</h3>
+<div class="two"><label>Name or company<input name="name" autocomplete="organization" required></label><label>Phone<input type="tel" name="phone" autocomplete="tel" required></label></div>
+<label>Delivery area and address<input name="address" autocomplete="street-address" required></label>
+<label>Notes (flavour split, best time to call)<textarea name="notes" rows="2"></textarea></label>
+<button class="btn" type="submit">Send order request</button><p id="cart-msg" role="status"></p></form></section></main>
+<footer id="ft"></footer>
+<script src="translations.js"></script><script src="script.js"></script></body></html>
