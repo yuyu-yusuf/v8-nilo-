@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Check your NILO order and choose cash or InstaPay. Delivery within 2 days in Cairo and Giza."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23ff4f7b%22/%3E%3Ctext x=%2250%22 y=%2272%22 font-family=%22Impact,sans-serif%22 font-size=%2266%22 text-anchor=%22middle%22 fill=%22%230d0b1f%22%3EN%3C/text%3E%3C/svg%3E">
+<title>NILO — Checkout</title>
+<meta name="theme-color" content="#0d0b1f"><meta property="og:type" content="website"><meta property="og:site_name" content="NILO"><meta property="og:title" content="NILO — Checkout"><meta property="og:description" content="Check your NILO order and choose cash or InstaPay. Delivery within 2 days in Cairo and Giza."><meta property="og:image" content="https://yuyu-yusuf.github.io/v8-nilo-/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body data-page="checkout">
+<header id="nav"></header>
+<main class="co">
+<h1>Checkout</h1>
+<div class="co-grid">
+<section class="co-sum" aria-labelledby="co-sum-h"><h2 id="co-sum-h">Your order</h2>
+<div id="co-items"></div>
+<p class="tot">Total: <span id="co-total">0</span> EGP</p>
+<ul class="dr-info"><li>Delivery within 2 days in Cairo and Giza</li><li>Pay cash or with InstaPay on delivery</li></ul>
+<p><a href="shop.html">Add more from the shop</a></p>
+<p class="co-help">Questions about your order? Call <a href="tel:+201000006456" dir="ltr">0100 000 6456</a></p></section>
+<form id="checkout-form" class="fm co-form" action="https://formspree.io/f/xzegekny" method="POST">
+<h2>Where should we deliver?</h2>
+<label>Name or company<input name="name" autocomplete="name" required></label>
+<label>Phone<input type="tel" id="co-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010 1234 5678" required aria-describedby="co-phone-err"></label>
+<p class="err" id="co-phone-err" aria-live="polite"></p>
+<label>Area<select name="area" autocomplete="address-level2" required><option value="">Choose your area</option><option>Zamalek</option><option>New Cairo</option><option>Sheikh Zayed</option><option>6th of October</option><option>Maadi</option><option>Heliopolis</option><option>Nasr City</option><option>Dokki</option><option>Mohandessin</option><option>Downtown Cairo</option><option>Giza</option><option>Other area in Cairo or Giza</option></select></label>
+<label>Street, building and floor<input name="address" autocomplete="street-address" required></label>
+<fieldset class="pay"><legend>How will you pay?</legend>
+<label><input type="radio" name="payment" value="Cash on delivery" checked> Cash on delivery</label>
+<label><input type="radio" name="payment" value="InstaPay"> InstaPay</label></fieldset>
+<p class="pay-note" id="pay-note">You pay the driver when your order arrives.</p>
+<label>Notes (best time to call)<textarea name="notes" rows="2"></textarea></label>
+<button class="btn" type="submit">Place order</button><p id="co-msg" role="status"></p>
+</form>
+</div>
+<section class="co-done" id="co-done" hidden tabindex="-1" aria-labelledby="co-done-h">
+<h2 id="co-done-h">Thank you for your order!</h2>
+<p class="co-num-line">Your order number is <b id="co-num"></b></p>
+<p>We will call you to confirm, then deliver within 2 days.</p>
+<p id="co-pay"></p>
+<div id="co-done-items"></div>
+<a class="btn" href="index.html">Back to home</a>
+</section>
+</main>
+<footer id="ft"></footer>
+<script src="translations.js"></script><script src="script.js"></script></body></html>

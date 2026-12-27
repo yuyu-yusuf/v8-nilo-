@@ -18,7 +18,15 @@
 // 14. Ask NILO chatbot
 // 15. Flavour picker for packs (one flavour, mixed, or your own split)
 // 16. Food search (Food page): type any famous food, get a flavour
+// 17. Accessibility menu (button with the little body icon, bottom corner)
 // =====================================================
+
+
+// Accessibility choices saved from the menu (section 17) are applied first, before anything moves
+const a11yOptions = ["big", "contrast", "calm", "font", "links"];
+let a11ySaved = [];
+try { a11ySaved = JSON.parse(localStorage.getItem("niloA11y") || "[]"); } catch (e) { a11ySaved = []; }
+a11ySaved.forEach(function (o) { if (a11yOptions.indexOf(o) >= 0) document.documentElement.classList.add("a11y-" + o); });
 
 
 // ----- 0. LANGUAGES -----
@@ -114,7 +122,7 @@ pages.forEach(function (p, i) {
 // that opens the links full screen.
 document.getElementById("nav").innerHTML =
   '<span class="byline">' + t("Edited by Yusuf Khaled") + '</span>' +
-  '<a href="index.html" class="logo">NILO</a>' +
+  '<a href="index.html" class="logo" translate="no">NILO</a>' +
   '<nav id="site-nav" aria-label="' + t("Main menu") + '">' + navLinks + '</nav>' +
   // Language: one round globe button that opens a small menu (section 13)
   '<div class="lang">' +
@@ -127,7 +135,7 @@ document.getElementById("nav").innerHTML =
       '<button type="button" data-lang="ar" lang="ar">عربي</button>' +
     '</div>' +
   '</div>' +
-  '<a href="shop.html#cart" class="pill cart">' +
+  '<a href="checkout.html" class="pill cart" aria-haspopup="dialog">' +
     '<svg class="bag" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>' +
     '<span class="cart-word">' + t("Cart") + '</span><span class="cc" data-n="0">0</span></a>' +
   '<button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">' +
@@ -175,18 +183,32 @@ for (let b of document.querySelectorAll("[data-lang]")) {
 
 document.getElementById("ft").innerHTML =
   '<div class="f-top">' +
-    '<div class="f-brand"><a href="index.html" class="logo">NILO</a>' +
+    '<div class="f-brand"><a href="index.html" class="logo" translate="no">NILO</a>' +
       '<p>Prebiotic soda made in Egypt. Cans for you, cartons and pallets for supermarkets and suppliers.</p>' +
       '<a class="btn alt" href="contact.html">Get a wholesale quote</a></div>' +
     '<div><h2>Shop</h2><a href="products.html">Flavours</a><a href="shop.html#wholesale">Wholesale packs</a>' +
-      '<a href="shop.html#retail">Single cans</a><a href="shop.html#cart">Your cart</a></div>' +
+      '<a href="shop.html#retail">Single cans</a><a href="checkout.html">Checkout</a></div>' +
     '<div><h2>NILO</h2><a href="about.html">About</a><a href="food.html">Food deserves NILO</a>' +
       '<a href="watch.html">Watch</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a></div>' +
-    '<div><h2>Say hello</h2><a href="mailto:hello@nilo.eg">hello@nilo.eg</a><a href="contact.html">@nilo.soda</a><a href="contact.html">Cairo, Egypt</a></div>' +
+    '<div><h2>Say hello</h2><a href="tel:+201000006456">' + t("Customer service") + ': <span dir="ltr">0100 000 6456</span></a><a href="mailto:hello@nilo.eg">hello@nilo.eg</a><a href="contact.html">@nilo.soda</a><a href="contact.html">Cairo, Egypt</a></div>' +
   '</div>' +
-  '<div class="f-mark" aria-hidden="true">NILO</div>' +
+  '<div class="f-mark" aria-hidden="true" translate="no">NILO</div>' +
   '<div class="f-bot"><span>© 2026 NILO. All rights reserved.</span><span>0 added sugar · Prebiotic · Made in Egypt</span></div>';
 
+
+// The slide-in cart (section 4): the same on every page, opened by the Cart button
+document.body.insertAdjacentHTML("beforeend",
+  '<dialog id="drawer" class="drawer" aria-labelledby="dr-h">' +
+    '<div class="dr-head"><h2 id="dr-h">' + t("Your cart") + '</h2>' +
+      '<button type="button" class="dr-close" aria-label="' + t("Close the cart") + '"><span aria-hidden="true">×</span></button></div>' +
+    '<div id="cart-items" class="dr-items"></div>' +
+    '<div class="dr-foot">' +
+      '<p class="tot">' + t("Total:") + ' <span id="cart-total">0</span> ' + t("EGP") + '</p>' +
+      '<ul class="dr-info"><li>' + t("Delivery within 2 days in Cairo and Giza") + '</li><li>' + t("Pay cash or with InstaPay on delivery") + '</li></ul>' +
+      '<a class="btn dr-go" href="checkout.html">' + t("Checkout") + '</a>' +
+      '<button type="button" class="btn alt dr-close">' + t("Continue shopping") + '</button>' +
+    '</div>' +
+  '</dialog>');
 
 translatePage();
 
@@ -279,7 +301,7 @@ function addToCart(button, flavourText) {
   fizz(button);
 
   // A short notice at the bottom of the screen, with a link to the cart
-  toast(t("{item} added to your cart", { item: itemName(name) }), "shop.html#cart", t("View cart"));
+  toast(t("{item} added to your cart", { item: itemName(name) }), "checkout.html#cart", t("View cart"));
   for (let el of document.querySelectorAll(".pill.cart")) {
     el.classList.remove("bump");
     void el.offsetWidth;            // restart the flash
@@ -294,7 +316,7 @@ function addToCart(button, flavourText) {
 
 // Fizz: a handful of bubbles pop out of the button and float up (skipped with reduced motion)
 function fizz(button, howMany) {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !button.animate) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-calm") || !button.animate) return;
   let r = button.getBoundingClientRect();
   let colours = ["#ff4f7b", "#ffb703", "#2ec4a6", "#ffffff"];
   for (let i = 0; i < (howMany || 16); i++) {
@@ -361,7 +383,7 @@ function showCart() {
   if (!box) return;                 // not on the Shop page
 
   if (cart.length === 0) {
-    box.innerHTML = "<p>" + t("Your cart is empty. Pick a carton or pallet above.") + "</p>";
+    box.innerHTML = '<p class="dr-empty">' + t("Your cart is empty.") + ' <a href="shop.html">' + t("Go to the shop") + '</a></p>';
   } else {
     let html = "";
     for (let item of cart) {
@@ -386,6 +408,8 @@ function showCart() {
   for (let item of cart) total = total + item.price * item.qty;
   let totalEl = document.getElementById("cart-total");
   totalEl.textContent = num(total);
+  document.querySelector(".dr-go").hidden = cart.length === 0;
+  showCheckoutSummary(cart, total);          // the Checkout page shows the same order (section 4)
   lastCart = {};
   for (let item of cart) lastCart[item.name] = item.qty;
 }
@@ -408,49 +432,121 @@ function translatePriceOrSame(text) {
   return translatePrice(text) || text;
 }
 
-// Checkout: no payment online. The order and the delivery details are sent to
-// NILO's email with Formspree (same address as the contact form), then we call to confirm.
-async function checkout(event) {
-  event.preventDefault();
-  let form = event.target;
-  let message = document.getElementById("cart-msg");
-  let cart = getCart();
+// ----- The slide-in cart -----
+const drawer = document.getElementById("drawer");
+function openCart() {
+  showCart();
+  if (!drawer.open) drawer.showModal();
+}
+document.addEventListener("click", function (event) {
+  // the Cart button, "View cart" in the notice and any link to "#cart" open the slide-in cart
+  let opener = event.target.closest(".pill.cart, a[href$='#cart']");
+  if (opener && !event.ctrlKey && !event.metaKey) {
+    event.preventDefault();
+    openCart();
+  }
+  if (event.target.closest(".dr-close")) drawer.close();
+  if (event.target === drawer) drawer.close();          // click on the dark area outside the panel
+});
+
+// ----- The Checkout page -----
+// The order is sent to NILO's email with Formspree (same address as the contact form).
+// No online payment: the customer pays cash or with InstaPay when the order arrives, within 2 days.
+
+function showCheckoutSummary(cart, total) {
+  let box = document.getElementById("co-items");
+  if (!box) return;                                     // not on the Checkout page
+  let form = document.getElementById("checkout-form");
   if (cart.length === 0) {
-    message.textContent = t("Add a pack to your cart first.");
-    return;
+    box.innerHTML = '<p>' + t("Your cart is empty.") + ' <a href="shop.html">' + t("Go to the shop") + '</a></p>';
+  } else {
+    box.innerHTML = cart.map(function (item) {
+      return '<div class="co-line"><span>' + item.qty + ' × ' + clean(itemName(item.name)) + '</span><b>' + money(item.price * item.qty) + '</b></div>';
+    }).join("");
   }
+  document.getElementById("co-total").textContent = num(total);
+  form.querySelector("button[type=submit]").disabled = cart.length === 0;
+}
 
-  // The order as plain text, always in English so NILO's inbox is easy to read
-  let lines = [];
-  let total = 0;
-  for (let item of cart) {
-    lines.push(item.qty + " x " + item.name + " = " + (item.price * item.qty).toLocaleString("en-US") + " EGP");
-    total = total + item.price * item.qty;
+// Egyptian mobile numbers: 11 digits starting with 010, 011, 012 or 015 (+20 at the start is fine)
+function egyptPhone(value) {
+  let digits = value.replace(/[\s\-().]/g, "").replace(/^\+?20/, "0").replace(/^0020/, "0");
+  return /^01[0125]\d{8}$/.test(digits) ? digits : null;
+}
+
+let coForm = document.getElementById("checkout-form");
+if (coForm) {
+  let phone = document.getElementById("co-phone");
+  let phoneErr = document.getElementById("co-phone-err");
+  function checkPhone() {
+    let ok = !phone.value || egyptPhone(phone.value);
+    let text = ok ? "" : t("Enter an Egyptian mobile number: 11 digits starting with 010, 011, 012 or 015.");
+    phone.setCustomValidity(text);          // stops the order until it is right
+    phoneErr.textContent = text;            // and says what to fix, under the field
+    phone.setAttribute("aria-invalid", ok ? "false" : "true");
   }
-  let data = new FormData(form);
-  data.append("order", lines.join("\n"));
-  data.append("order_total", total.toLocaleString("en-US") + " EGP");
-  data.append("site_language", lang);
-  data.append("_subject", "New NILO order request: " + total.toLocaleString("en-US") + " EGP");
+  phone.addEventListener("blur", checkPhone);
+  phone.addEventListener("input", function () { if (phoneErr.textContent) checkPhone(); });
 
-  let button = form.querySelector("button[type=submit]");
-  button.disabled = true;
-  message.textContent = t("Sending your order...");
-  try {
-    let answer = await fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } });
-    if (answer.ok) {
+  // the note under the payment choice
+  coForm.addEventListener("change", function (event) {
+    if (event.target.name !== "payment") return;
+    document.getElementById("pay-note").textContent = event.target.value === "InstaPay"
+      ? t("We send you our InstaPay details when we call to confirm your order.")
+      : t("You pay the driver when your order arrives.");
+  });
+
+  coForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    checkPhone();
+    if (!coForm.reportValidity()) return;
+    let message = document.getElementById("co-msg");
+    let cart = getCart();
+    if (cart.length === 0) { message.textContent = t("Your cart is empty."); return; }
+
+    // The order as plain text, always in English so NILO's inbox is easy to read
+    let lines = [];
+    let total = 0;
+    for (let item of cart) {
+      lines.push(item.qty + " x " + item.name + " = " + (item.price * item.qty).toLocaleString("en-US") + " EGP");
+      total = total + item.price * item.qty;
+    }
+    let orderNumber = "NILO-" + Math.floor(1000 + Math.random() * 9000);
+    let data = new FormData(coForm);
+    data.set("phone", egyptPhone(phone.value));
+    data.append("order_number", orderNumber);
+    data.append("order", lines.join("\n"));
+    data.append("order_total", total.toLocaleString("en-US") + " EGP");
+    data.append("delivery", "Within 2 days");
+    data.append("site_language", lang);
+    data.append("_subject", "New NILO order " + orderNumber + ": " + total.toLocaleString("en-US") + " EGP (" + data.get("payment") + ")");
+
+    let button = coForm.querySelector("button[type=submit]");
+    button.disabled = true;
+    message.textContent = t("Sending your order…");
+    try {
+      let answer = await fetch(coForm.action, { method: "POST", body: data, headers: { Accept: "application/json" } });
+      if (!answer.ok) throw new Error("not sent");
+      // Thank-you screen with the order number and what happens next
+      document.getElementById("co-num").textContent = orderNumber;
+      document.getElementById("co-done-items").innerHTML = document.getElementById("co-items").innerHTML +
+        '<div class="co-line co-sum-total"><span>' + t("Total:") + '</span><b>' + money(total) + '</b></div>';
+      document.getElementById("co-pay").textContent = data.get("payment") === "InstaPay"
+        ? t("You chose InstaPay: we send you the details when we call.")
+        : t("You chose cash on delivery: pay the driver when it arrives.");
+      document.querySelector(".co-grid").hidden = true;
+      let done = document.getElementById("co-done");
+      done.hidden = false;
+      done.focus();
+      window.scrollTo(0, 0);
       saveCart([]);
       showCart();
-      form.reset();
-      message.textContent = t("Order request sent. We will call you to confirm delivery and send an invoice.");
-      fizz(button, 30);
-    } else {
+      fizz(done.querySelector(".btn"), 30);
+    } catch (error) {
       message.textContent = t("Your order could not be sent. Your cart is still saved, please try again.");
+      button.disabled = false;
     }
-  } catch (error) {
-    message.textContent = t("Your order could not be sent. Your cart is still saved, please try again.");
-  }
-  button.disabled = false;
+  });
 }
 
 
@@ -464,7 +560,7 @@ async function send(event) {
   let message = document.getElementById("form-msg");
   let button = form.querySelector("button[type=submit]");
   button.disabled = true;                 // no double sending
-  message.textContent = t("Sending...");
+  message.textContent = t("Sending…");
 
   try {
     let answer = await fetch(form.action, {
@@ -613,7 +709,7 @@ const flavours = {
   "guava": { name: "Guava", tag: "Sweet and very Egyptian.", colour: "#b5d334", taste: [4, 1, 3],
     food: { kcal: 30, carbs: 11, sugar: 4, fibre: 6 },
     text: "The aroma of a fresh guava juice stand in a can. Sweet, floral and fruity, with the softest fizz of the four." },
-  "original": { name: "Original", tag: "Pure Nile water, sparkling.", colour: "#7fd8ff", taste: [1, 0, 5],
+  "pure": { name: "Pure", tag: "Pure Nile water, sparkling.", colour: "#7fd8ff", taste: [1, 0, 5],
     food: { kcal: 5, carbs: 6, sugar: 0, fibre: 6 },
     text: "The Nile in a can: clear sparkling water with prebiotic fibre. No flavour, no sugar, just clean bubbles that are good for your gut." }
 };
@@ -677,7 +773,7 @@ const meals = {
   "shawarma": { dish: "Shawarma", can: "mango", name: "Mango", c: "m", why: "Sweet mango balances the spice and the garlic sauce." },
   "taameya":  { dish: "Ta'ameya sandwich", can: "guava", name: "Guava", c: "g", why: "Soft, fruity guava next to crunchy, herby falafel." },
   "grill":    { dish: "Grilled meat", can: "karkadeh", name: "Karkadeh", c: "k", why: "Hibiscus is the classic partner for smoky, fatty grilled meat." },
-  "fish":     { dish: "Fried fish", can: "original", name: "Original", c: "o", why: "Clean, cold bubbles wash away the oil and let the fish taste like fish." }
+  "fish":     { dish: "Fried fish", can: "pure", name: "Pure", c: "o", why: "Clean, cold bubbles wash away the oil and let the fish taste like fish." }
 };
 
 function showMeal(key, searched) {
@@ -719,7 +815,7 @@ function filterVideos(button) {
 }
 
 function playVideo(button) {
-  button.innerHTML = '<span class="soon-t">' + t("Video coming soon") + '</span>';
+  toast(t("Video coming soon"));
 }
 
 
@@ -791,6 +887,16 @@ document.addEventListener("click", function (event) {
   let filter = el.closest("[data-v]");
   if (filter) filterVideos(filter);
 
+  let read = el.closest(".read");                 // Blog: open or close the full article
+  if (read) {
+    let art = document.getElementById(read.getAttribute("aria-controls"));
+    let open = art.hidden;
+    art.hidden = !open;
+    read.setAttribute("aria-expanded", open);
+    if (!read.dataset.label) read.dataset.label = read.textContent;
+    read.textContent = open ? t("Show less") : read.dataset.label;
+  }
+
   let video = el.closest(".vp");
   if (video) playVideo(video);
 
@@ -832,7 +938,12 @@ if (modeButtons.length) {
 // Both follow the scrollbar (they run back when you scroll up) and only move inside their own section.
 // With "reduce motion" switched on in the system, they stay still and everything is readable.
 
-let calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+let calmQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+// "calm" is true when the phone/computer asks for less motion OR "Stop animations" is on in the accessibility menu
+let calm = {
+  get matches() { return calmQuery.matches || document.documentElement.classList.contains("a11y-calm"); },
+  addEventListener: function (type, fn) { calmQuery.addEventListener(type, fn); }
+};
 
 // a) Pinned stories: the section stays on screen while each next part is uncovered from below.
 //    Home: the four flavours. Shop: carton, shelf pack, half pallet, full pallet.
@@ -1013,12 +1124,12 @@ onScroll();
 
 
 // ----- 12. HOME HERO: THE CANS KEEP SWITCHING PLACES -----
-// Four places: right → centre → left → back (then back to the right). Every 3 seconds the cans move one place.
+// Five places: right → centre → left → back → back2 (then to the right again). Every 3 seconds the cans move one place.
 // A side can you tap comes to the front; the front can opens its flavour. It stops while you point at it,
 // with the pause button, when the tab is hidden and with reduced motion.
 let carousel = document.querySelector(".hero-cans");
 if (carousel) {
-  let places = ["right", "center", "left", "back"];
+  let places = ["right", "center", "left", "back", "back2"];   // two hidden places behind, for five cans
   let cans = carousel.querySelectorAll(".hc");
   let pauseBtn = carousel.querySelector(".hc-pause");
   let paused = false, hovering = false;
@@ -1040,6 +1151,7 @@ if (carousel) {
     name.href = "products.html#" + key;
     name.style.setProperty("--c", f.colour);
     name.querySelector("b").textContent = t(f.name);
+    name.querySelector(".fruit").src = "img/fruit-" + key + ".webp";   // the real fruit next to the name
     name.querySelector(".hc-tag").textContent = t(f.tag);
     name.classList.remove("swap");
     void name.offsetWidth;
@@ -1047,7 +1159,7 @@ if (carousel) {
     cans.forEach(function (can) {
       // only the front can is a link to its flavour; the others bring themselves to the front
       can.setAttribute("aria-label", can.dataset.pos === "center" ? t(f.name) + ": " + t("See the flavour") : t("Show " + flavours[can.dataset.hc].name));
-      can.tabIndex = can.dataset.pos === "back" ? -1 : 0;
+      can.tabIndex = can.dataset.pos.indexOf("back") === 0 ? -1 : 0;
     });
   }
   carousel.addEventListener("click", function (event) {
@@ -1055,7 +1167,7 @@ if (carousel) {
     if (can) {
       let pos = can.dataset.pos;
       if (pos === "center") { location.href = "products.html#" + can.dataset.hc; return; }
-      move(pos === "right" ? 1 : pos === "left" ? -1 : 2);
+      move(pos === "right" ? 1 : pos === "left" ? -1 : 0);
       restart();
     }
     if (event.target.closest(".hc-pause")) {
@@ -1109,19 +1221,19 @@ document.addEventListener("keydown", function (event) {
 // tap a question, or type your own and it finds the closest one by its keywords.
 // If nothing matches, it offers to send the question to NILO's email (Formspree, like the contact form).
 const botAnswers = [
-  { q: "Which flavours do you have?", a: "Five: Karkadeh, Mango, Lemon Mint, Guava and Original, our plain sparkling water with prebiotic fibre. Two Ramadan flavours are coming soon.",
-    keys: ["flavour", "flavor", "taste", "karkadeh", "mango", "guava", "lemon", "original", "water", "saveur", "goût", "نكه", "طعم"] },
+  { q: "Which flavours do you have?", a: "Five: Karkadeh, Mango, Lemon Mint, Guava and Pure, our plain sparkling water with prebiotic fibre. Two Ramadan flavours are coming soon.",
+    keys: ["flavour", "flavor", "taste", "karkadeh", "mango", "guava", "lemon", "saveur", "goût", "نكه", "طعم"] },
   { q: "How much does a can cost?", a: "A single can is 45 EGP. By the carton it is 36 EGP per can, and it drops to 27 EGP per can for a full pallet.",
     keys: ["price", "cost", "how much", "egp", "cheap", "prix", "combien", "coût", "سعر", "بكام", "كام", "تمن"] },
-  { q: "How do I order?", a: "Add cans or packs to your cart on the Shop page, then send the order request with your phone and address. We call you to confirm.",
+  { q: "How do I order?", a: "Add cans or packs to your cart, open the cart and press Checkout. Fill in your phone and address, choose cash or InstaPay, and we deliver within 2 days.",
     keys: ["order", "buy", "cart", "checkout", "purchase", "commander", "acheter", "panier", "اطلب", "طلب", "اشتري", "سلة"] },
   { q: "What does \"prebiotic\" mean?", a: "Prebiotics are plant fibres that feed the good bacteria in your gut.",
     keys: ["prebiotic", "fibre", "fiber", "gut", "bacteria", "prébiotique", "intestin", "بريبايوتك", "ألياف", "معدة", "بكتيريا"] },
   { q: "Is NILO sugar free?", a: "We add no sugar. NILO is sweetened with stevia and real fruit.",
-    keys: ["sugar", "sweet", "stevia", "diabet", "sucre", "سكر", "مسكر", "حلو"] },
+    keys: ["sugar", "sweet", "sucre", "سكر", "مسكر", "حلو"] },
   { q: "How many calories are in a can?", a: "Between 20 and 35, depending on the flavour. The prebiotic fibre has a few calories, but there is no added sugar.",
-    keys: ["calorie", "kcal", "diet", "nutrition", "سعر حراري", "سعرات", "دايت"] },
-  { q: "Do you deliver?", a: "Yes, everywhere in Cairo and Giza. Wholesale orders over 5,000 EGP ship free.",
+    keys: ["calorie", "kcal", "nutrition", "سعر حراري", "سعرات"] },
+  { q: "Do you deliver?", a: "Yes, everywhere in Cairo and Giza, within 2 days. Wholesale orders over 5,000 EGP ship free.",
     keys: ["deliver", "shipping", "ship", "livr", "livraison", "توصيل", "شحن", "توصل"] },
   { q: "Where can I buy NILO?", a: "Online in our shop, and soon in Zamalek, New Cairo and Sheikh Zayed.",
     keys: ["where", "store", "shop near", "supermarket", "où", "magasin", "فين", "منين", "محل", "سوبرماركت"] },
@@ -1131,8 +1243,88 @@ const botAnswers = [
     keys: ["mix", "different", "mélanger", "mélange", "أخلط", "اخلط", "مشكل"] },
   { q: "Do you give invoices and credit terms?", a: "Every order gets an invoice. Credit terms are available for repeat supermarket and supplier accounts. Ask us when you request a quote.",
     keys: ["invoice", "credit", "pay later", "facture", "crédit", "فاتورة", "تسهيلات", "آجل"] },
-  { q: "How can I contact you?", a: "Use the Contact page or write to hello@nilo.eg. We reply within one working day.",
-    keys: ["contact", "email", "mail", "phone", "talk", "joindre", "téléphone", "تواصل", "ايميل", "تليفون", "رقم"] }
+  { q: "How can I contact you?", a: "Call customer service on 0100 000 6456, use the Contact page or write to hello@nilo.eg. We reply within one working day.",
+    keys: ["contact", "email", "mail", "phone", "talk", "joindre", "téléphone", "تواصل", "ايميل", "تليفون", "رقم"] },
+  { q: "Is NILO OK during pregnancy?", a: "NILO has no caffeine, no alcohol and no added sugar, and prebiotic fibre is also found in everyday foods like bananas and onions. Most people can enjoy it, but if you are pregnant, check with your doctor first, as with any new food or drink.",
+    keys: ["pregnan", "enceinte", "grossesse", "حامل", "الحمل", "حمل"] },
+  { q: "Can I drink NILO while breastfeeding?", a: "NILO has no caffeine and no alcohol. Many breastfeeding mothers drink sparkling drinks without problems, but ask your doctor if you are unsure.",
+    keys: ["breastfe", "nursing", "allait", "رضاعة", "رضعة", "مرضع"] },
+  { q: "Can children drink NILO?", a: "Yes. NILO has no caffeine and no added sugar, so it is a better choice than regular soda. For young children, start with half a can, because fibre can be new to their stomach.",
+    keys: ["child", "kid", "enfant", "أطفال", "طفل", "عيال", "ولاد", "ابني", "بنتي"] },
+  { q: "Is NILO OK for people with diabetes?", a: "NILO has no added sugar and is sweetened with stevia, which does not raise blood sugar. The real fruit adds a few grams of natural sugar, and Pure has none at all. If you have diabetes, check the nutrition of each flavour and ask your doctor.",
+    keys: ["diabet", "blood sugar", "insulin", "diabète", "glycémie", "سكري", "السكر في الدم", "مريض سكر", "انسولين"] },
+  { q: "Does NILO have caffeine?", a: "No. NILO is caffeine-free, so you can drink it in the evening or before you sleep.",
+    keys: ["caffein", "caféine", "coffee", "energy drink", "sleep", "كافيين", "منبه", "نوم", "قهوة"] },
+  { q: "What sweetener do you use?", a: "Stevia, a natural sweetener that comes from a plant, plus real fruit. No aspartame and no artificial sweeteners. Pure is not sweetened at all.",
+    keys: ["sweetener", "stevia", "aspartam", "édulcorant", "stévia", "محلي", "ستيفيا", "اسبارتام", "أسبارتام"] },
+  { q: "What is inside a can?", a: "Sparkling water, prebiotic fibre, real fruit, natural flavour, stevia and a little lemon juice. Pure is only sparkling water and prebiotic fibre.",
+    keys: ["ingredient", "inside", "made of", "contain", "ingrédient", "composition", "مكونات", "فيه ايه", "فيها ايه", "جواه"] },
+  { q: "Is NILO safe if I have allergies?", a: "The NILO recipe has no nuts, milk, eggs, soy or gluten. If you have a serious allergy, always read the label on the can and ask your doctor.",
+    keys: ["allerg", "nuts", "peanut", "lactose", "dairy", "milk", "allergie", "arachide", "حساسية", "مكسرات", "لاكتوز", "لبن"] },
+  { q: "Is NILO gluten-free?", a: "Yes, there is no gluten in any NILO flavour.",
+    keys: ["gluten", "celiac", "coeliac", "cœliaque", "جلوتين", "سيلياك"] },
+  { q: "Is NILO vegan?", a: "Yes, every flavour is 100% plant-based.",
+    keys: ["vegan", "végan", "vegetarian", "végétarien", "plant-based", "نباتي", "فيجان"] },
+  { q: "Is NILO halal?", a: "Yes. NILO has no alcohol and no animal ingredients, so it is halal.",
+    keys: ["halal", "alcohol", "alcool", "حلال", "كحول"] },
+  { q: "How many cans can I drink a day?", a: "One or two cans a day is a good amount. Prebiotic fibre is good for you, but a lot at once can make some people feel bloated.",
+    keys: ["how many can", "per day", "a day", "every day", "par jour", "combien de canettes", "كام علبة", "في اليوم", "يوميا", "كل يوم"] },
+  { q: "Will NILO upset my stomach?", a: "Most people feel fine. If you are new to fibre, start with one can a day so your gut can get used to it. If you have a sensitive stomach or IBS, ask your doctor first.",
+    keys: ["stomach", "bloat", "gas", "ibs", "colon", "ventre", "ballonn", "estomac", "انتفاخ", "غازات", "القولون", "بطني", "معدتي"] },
+  { q: "Is NILO good for a diet?", a: "Yes. With 20 to 35 calories, and only 5 for Pure, it is an easy swap for a regular soda, which has around 140. For keto, Pure is the best choice.",
+    keys: ["diet", "keto", "weight", "lose", "slim", "régime", "maigrir", "poids", "دايت", "رجيم", "وزن", "كيتو", "تخسيس"] },
+  { q: "Is NILO good for my gut?", a: "Prebiotic fibre feeds the good bacteria in your gut, which helps digestion. NILO is a tasty way to add some fibre, but it is not a medicine and does not replace a balanced diet.",
+    keys: ["good for", "healthy", "health", "digestion", "santé", "sain", "bon pour", "صحي", "مفيد", "هضم", "صحة"] },
+  { q: "Can I drink NILO with my medicine?", a: "NILO is a soft drink with no caffeine and no alcohol. If you take medicine every day or have a medical condition, ask your doctor or pharmacist.",
+    keys: ["medicine", "medication", "pill", "tablet", "médicament", "دوا", "أدوية", "ادوية", "علاج"] },
+  { q: "Is NILO good after sport?", a: "Yes, it is a light, fizzy way to drink after the gym. For long, hard training you also need plain water and salts.",
+    keys: ["sport", "gym", "workout", "training", "football", "entraînement", "salle", "جيم", "رياضة", "تمرين", "كورة"] },
+  { q: "Is NILO good for Ramadan?", a: "Yes! It is a light choice at iftar and suhoor, with no added sugar. Our Ramadan flavours, Qamar El Din and Tamr Hindi, are coming soon.",
+    keys: ["ramadan", "iftar", "suhoor", "sohour", "fasting", "ramadhan", "jeûne", "رمضان", "فطار", "سحور", "صيام"] },
+  { q: "What is NILO Pure?", a: "Plain sparkling water with prebiotic fibre: no flavour, no sugar and only 5 calories. It is the Nile in a can.",
+    keys: ["is pure", "nilo pure", "plain", "unflavoured", "unflavored", "nature", "sans goût", "بيور", "سادة", "من غير طعم"] },
+  { q: "Which flavour should I try first?", a: "Mango is our most popular. If you like it less sweet, try Lemon Mint, and if you want no flavour at all, try Pure.",
+    keys: ["best", "recommend", "favourite", "favorite", "popular", "try first", "meilleur", "conseil", "préféré", "أحسن", "انصح", "تنصح", "الأشهر"] },
+  { q: "Does NILO taste like a regular soda?", a: "It is fizzy like a soda, but lighter and less sweet, with the taste of real fruit.",
+    keys: ["taste like", "like soda", "like coca", "like pepsi", "comme un soda", "coca", "pepsi", "طعمه", "زي الكولا", "بيبسي", "كوكاكولا"] },
+  { q: "How big is a can?", a: "Every can is 330 ml.",
+    keys: [" ml", "size", "how big", "volume", "taille", "حجم", "مل", "كبيرة"] },
+  { q: "How long does NILO last?", a: "12 months unopened. Keep it somewhere cool and out of the sun, and serve it cold. Once open, drink it the same day.",
+    keys: ["expir", "shelf life", "last", "storage", "keep it", "fridge", "conserv", "périm", "frigo", "صلاحية", "تخزين", "تلاجة", "تنتهي", "احفظ"] },
+  { q: "Where is NILO made?", a: "NILO is an Egyptian brand, made for Egypt, with Egyptian flavours.",
+    keys: ["made in", "where is nilo made", "made where", "egyptian", "produced", "fabriqué", "origine", "مصنوع", "مصري", "اتعمل فين"] },
+  { q: "Are the cans recyclable?", a: "Yes, aluminium cans can be recycled again and again.",
+    keys: ["recycl", "environment", "plastic", "environnement", "تدوير", "بيئة", "بلاستيك"] },
+  { q: "Are new flavours coming?", a: "Yes, Qamar El Din and Tamr Hindi are coming for Ramadan.",
+    keys: ["new flavour", "new flavor", "coming", "next flavour", "nouvelle", "bientôt", "نكهة جديدة", "جديد", "قريب"] },
+  { q: "Is NILO like Poppi or Olipop?", a: "Same idea, made for Egypt. Like them, NILO is a prebiotic soda with little sugar, but with Egyptian flavours like Karkadeh and Guava.",
+    keys: ["poppi", "olipop", "similar", "same idea", "pareil", "شبه", "نفس الفكرة"] },
+  { q: "How can I pay?", a: "Cash on delivery or InstaPay. There is no online card payment yet.",
+    keys: ["pay", "payment", "cash", "instapay", "card", "visa", "payer", "paiement", "espèces", "carte", "دفع", "ادفع", "كاش", "انستاباي", "فيزا"] },
+  { q: "How long does delivery take?", a: "Within 2 days in Cairo and Giza. We call you first to confirm the time.",
+    keys: ["how long", "delivery time", "deliver", "days", "arrive", "délai", "quand", "jours", "امتى", "كام يوم", "يوصل", "هيوصل"] },
+  { q: "How much is delivery?", a: "Delivery is free for wholesale orders over 5,000 EGP. For smaller orders, we tell you the delivery fee when we call to confirm.",
+    keys: ["delivery fee", "delivery cost", "how much is delivery", "shipping cost", "free delivery", "frais de livraison", "livraison gratuite", "مصاريف الشحن", "سعر التوصيل", "شحن مجاني", "التوصيل بكام"] },
+  { q: "Do you deliver outside Cairo?", a: "For now we deliver in Cairo and Giza. Other cities are coming; send us a message and we will tell you first.",
+    keys: ["alexandria", "outside cairo", "other city", "governorate", "alex", "autre ville", "alexandrie", "اسكندرية", "محافظة", "بره القاهرة"] },
+  { q: "Can I change or cancel my order?", a: "Yes, call customer service on 0100 000 6456 before your order leaves us.",
+    keys: ["cancel", "change my order", "modify", "annuler", "modifier", "ألغي", "الغي", "إلغاء", "اغير", "أغير"] },
+  { q: "What if a can arrives damaged?", a: "Tell us within 2 days with a photo and we replace it for free.",
+    keys: ["damaged", "broken", "return", "refund", "replace", "cassé", "abîmé", "rembours", "retour", "مكسور", "مرتجع", "استرجاع", "تالف", "بايظ"] },
+  { q: "Where is my order?", a: "After checkout you get an order number, like NILO-4821. Call 0100 000 6456 with it and we tell you where your order is.",
+    keys: ["where is my order", "my order", "track", "order number", "suivi", "ma commande", "numéro de commande", "فين الأوردر", "فين طلبي", "تتبع", "رقم الطلب"] },
+  { q: "Can I order NILO for an event or a wedding?", a: "Yes! For weddings, parties and company events, order cartons or pallets in the Shop, or ask us for a quote on the Contact page.",
+    keys: ["event", "wedding", "party", "gift", "birthday", "événement", "mariage", "fête", "cadeau", "فرح", "حفلة", "مناسبة", "هدية", "عيد ميلاد"] },
+  { q: "How can my shop sell NILO?", a: "Choose \"For my shop\" on the Shop page and order cartons or pallets, or send a business message on the Contact page. We deliver to supermarkets, kiosks, cafés and gyms.",
+    keys: ["stockist", "sell nilo", "my shop", "kiosk", "distributor", "resell", "revendre", "mon magasin", "distributeur", "أبيع", "ابيع", "كشك", "موزع", "اوزع"] },
+  { q: "Do you supply cafés and restaurants?", a: "Yes. Cafés and restaurants order by the carton and get wholesale prices. Ask us on the Contact page.",
+    keys: ["café", "cafe", "restaurant", "hotel", "hôtel", "كافيه", "مطعم", "فندق"] },
+  { q: "What should I drink with my food?", a: "Try our Food page: pick or search any dish and we tell you which flavour goes with it.",
+    keys: ["food", "meal", "dish", "eating", "lunch", "dinner", "manger", "plat", "repas", "أكل", "وجبة", "اكلة", "غدا", "عشا"] },
+  { q: "Are you hiring?", a: "We are a young brand and will share jobs soon. You can already send us your CV through the Contact page.",
+    keys: ["job", "hiring", "career", "intern", "work with you", "emploi", "stage", "recrut", "شغل", "وظيفة", "تدريب", "تقديم"] },
+  { q: "Who is behind NILO?", a: "NILO was founded in Egypt. The website was designed and built by co-founder Yusuf Khaled. Read more on the About page.",
+    keys: ["who is behind", "who made", "founder", "owner", "the team", "fondateur", "équipe", "مين ورا", "مؤسس", "صاحب", "فريق"] }
 ];
 
 document.body.insertAdjacentHTML("beforeend",
@@ -1142,7 +1334,7 @@ document.body.insertAdjacentHTML("beforeend",
     '<header class="bot-head"><b>' + t("Ask NILO") + '</b><small>' + t("Answers from our FAQ") + '</small>' +
       '<button type="button" class="bot-close" aria-label="' + t("Close") + '">✕</button></header>' +
     '<div class="bot-log" aria-live="polite"></div>' +
-    '<form class="bot-form"><input type="text" name="q" autocomplete="off" placeholder="' + t("Type your question...") + '" aria-label="' + t("Type your question...") + '">' +
+    '<form class="bot-form"><input type="text" name="q" autocomplete="off" placeholder="' + t("Type your question…") + '" aria-label="' + t("Type your question…") + '">' +
       '<button type="submit" class="btn">' + t("Send") + '</button></form>' +
   '</section>');
 
@@ -1233,7 +1425,7 @@ botLog.addEventListener("submit", async function (event) {
   event.preventDefault();
   let button = form.querySelector("button");
   button.disabled = true;
-  button.textContent = t("Sending...");
+  button.textContent = t("Sending…");
   try {
     let res = await fetch("https://formspree.io/f/xzegekny", { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
     form.outerHTML = '<p class="sent">' + (res.ok ? t("Sent! The NILO team will reply by email.") : t("Could not send right now. Please try the Contact page.")) + '</p>';
@@ -1419,11 +1611,11 @@ const foodTypes = {
   rich:    { can: "lemon-mint", why: "Lemon and mint lighten a rich, heavy meal." },
   tomato:  { can: "karkadeh",   why: "Tart hibiscus cuts through tomato and rich sauce." },
   spicy:   { can: "mango",      why: "Sweet mango cools down the spice." },
-  fried:   { can: "original",   why: "Clean, cold bubbles wash away the oil." },
+  fried:   { can: "pure",   why: "Clean, cold bubbles wash away the oil." },
   grilled: { can: "karkadeh",   why: "Hibiscus is the classic partner for smoky grilled food." },
   street:  { can: "guava",      why: "Soft, fruity guava next to simple, savoury street food." },
   seafood: { can: "lemon-mint", why: "A lemon fizz does the job of a squeeze of lemon." },
-  sweet:   { can: "original",   why: "Plain bubbles refresh your mouth between sweet bites." }
+  sweet:   { can: "pure",   why: "Plain bubbles refresh your mouth between sweet bites." }
 };
 
 // [English name, French name, Arabic name, other spellings..., type]
@@ -1528,10 +1720,66 @@ if (foodForm) {
     msg.textContent = "";
     let type = foodTypes[food[food.length - 1]];
     let dish = food[column];
-    showMeal(null, { dish: dish, can: type.can, name: flavours[type.can].name, c: type.can === "original" ? "o" : type.can.charAt(0), why: type.why });
+    showMeal(null, { dish: dish, can: type.can, name: flavours[type.can].name, c: type.can === "pure" ? "o" : type.can.charAt(0), why: type.why });
     document.querySelectorAll(".chips button[data-d]").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
     let res = document.getElementById("res");
     let r = res.getBoundingClientRect();
     if (r.bottom > window.innerHeight || r.top < 0) res.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "center" });
   });
 }
+
+
+// ----- 17. ACCESSIBILITY MENU -----
+// A round button with the little body icon opens a few options. Each one adds a class to <html>
+// (for example "a11y-big") and style.css does the rest. The choices are saved for every page.
+const a11yLabels = {
+  big: "Bigger text", contrast: "High contrast", calm: "Stop animations", font: "Easy-to-read font", links: "Underline links"
+};
+document.body.insertAdjacentHTML("beforeend",
+  '<button type="button" class="a11y-btn" aria-expanded="false" aria-controls="a11y-panel" aria-label="' + t("Accessibility options") + '">' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/>' +
+    '<circle cx="12" cy="6.2" r="1.7" fill="currentColor"/>' +
+    '<path d="M6.5 9.2 12 10.4l5.5-1.2M12 10.4v4.1m0 0-2.6 4.7m2.6-4.7 2.6 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+  '</button>' +
+  '<section id="a11y-panel" class="a11y-panel" hidden aria-labelledby="a11y-h">' +
+    '<h2 id="a11y-h">' + t("Accessibility") + '</h2>' +
+    a11yOptions.map(function (o) {
+      let on = document.documentElement.classList.contains("a11y-" + o);
+      return '<button type="button" class="a11y-opt" data-a11y="' + o + '" aria-pressed="' + on + '">' +
+             '<span>' + t(a11yLabels[o]) + '</span><span class="a11y-switch" aria-hidden="true"></span></button>';
+    }).join("") +
+    '<button type="button" class="a11y-reset">' + t("Reset") + '</button>' +
+  '</section>');
+
+const a11yBtn = document.querySelector(".a11y-btn");
+const a11yPanel = document.getElementById("a11y-panel");
+function setA11yPanel(open) {
+  a11yPanel.hidden = !open;
+  a11yBtn.setAttribute("aria-expanded", open);
+  if (open) a11yPanel.querySelector(".a11y-opt").focus();
+}
+function saveA11y() {
+  let on = a11yOptions.filter(function (o) { return document.documentElement.classList.contains("a11y-" + o); });
+  try { localStorage.setItem("niloA11y", JSON.stringify(on)); } catch (e) {}
+}
+a11yBtn.addEventListener("click", function () { setA11yPanel(a11yPanel.hidden); });
+a11yPanel.addEventListener("click", function (event) {
+  let opt = event.target.closest(".a11y-opt");
+  if (opt) {
+    let on = document.documentElement.classList.toggle("a11y-" + opt.dataset.a11y);
+    opt.setAttribute("aria-pressed", on);
+    saveA11y();
+    if (opt.dataset.a11y === "calm" && typeof onScroll === "function") onScroll();
+  }
+  if (event.target.closest(".a11y-reset")) {
+    a11yOptions.forEach(function (o) { document.documentElement.classList.remove("a11y-" + o); });
+    a11yPanel.querySelectorAll(".a11y-opt").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+    saveA11y();
+  }
+});
+document.addEventListener("click", function (event) {
+  if (!a11yPanel.hidden && !event.target.closest(".a11y-panel, .a11y-btn")) setA11yPanel(false);
+});
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && !a11yPanel.hidden) { setA11yPanel(false); a11yBtn.focus(); }
+});
