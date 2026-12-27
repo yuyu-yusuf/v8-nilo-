@@ -29,6 +29,12 @@ try { a11ySaved = JSON.parse(localStorage.getItem("niloA11y") || "[]"); } catch 
 a11ySaved.forEach(function (o) { if (a11yOptions.indexOf(o) >= 0) document.documentElement.classList.add("a11y-" + o); });
 
 
+// The picture of each can (Pure has a new file name so browsers load the new photo)
+function canImg(key) {
+  return key === "pure" ? "img/pure-2.webp" : "img/" + key + ".webp";
+}
+
+
 // ----- 0. LANGUAGES -----
 // The chosen language is saved in localStorage ("en", "fr" or "ar").
 // t("English text") gives back the text in the chosen language, from translations.js.
@@ -744,7 +750,7 @@ function pickFlavour(key) {
   macros.classList.add("swap");
 
   let can = document.getElementById("bigcan");
-  can.src = "img/" + key + ".webp";
+  can.src = canImg(key);
   can.alt = t("NILO " + f.name + " can");
   can.classList.remove("pop");
   void can.offsetWidth;                 // restart the "pop" animation
@@ -787,7 +793,7 @@ function showMeal(key, searched) {
   res.className = "result " + m.c;
   void res.offsetWidth;                 // restart the arrival animation
   res.classList.add("swap");
-  document.getElementById("rcan").innerHTML = '<img class="pimg" src="img/' + m.can + '.webp" alt="' + t("NILO " + m.name + " can") + '">';
+  document.getElementById("rcan").innerHTML = '<img class="pimg" src="' + canImg(m.can) + '" alt="' + t("NILO " + m.name + " can") + '">';
 
   document.querySelectorAll(".chips button[data-d]").forEach(function (b) {
     b.setAttribute("aria-pressed", b.dataset.d === key);
