@@ -1199,3 +1199,21 @@ html[lang=ar] .bot-head b { font-family: Cairo, sans-serif; font-weight: 800; }
 html[lang=ar] .fpick h3, html[lang=ar] .peer h3 { font-family: Cairo, sans-serif; font-weight: 800; }
 button, input, select, textarea { font-family: inherit; }
 .fp-one[hidden], .fp-split[hidden], .fp-mixlist[hidden] { display: none; }
+
+/* Flavours page: the real fruit in each button */
+.picker .fruit { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--c); flex: none; }
+.picker button { padding: 6px 22px 6px 6px; }
+
+/* About: link to each brand's website */
+.peer { display: flex; flex-direction: column; }
+.peer-link { margin-top: auto; padding-top: 14px; font-weight: 600; font-size: 14px; color: var(--sun); }
+.peer-link:hover { color: #fff; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Food page: search any food */
+.food-search { margin-top: 26px; max-width: 620px; }
+.food-search label { display: block; font-weight: 600; margin-bottom: 8px; }
+.fs-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.fs-row input { flex: 1 1 240px; font: inherit; color: #fff; background: #ffffff10; border: 2px solid var(--line); border-radius: 40px; padding: 12px 20px; }
+.fs-row input:focus { border-color: var(--sun); outline: none; box-shadow: 0 0 0 3px #ffb70355; }
+.fq-msg { min-height: 1.4em; margin: 10px 0 0; color: var(--sun); font-weight: 600; }

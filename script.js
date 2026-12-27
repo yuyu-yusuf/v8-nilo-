@@ -17,6 +17,7 @@
 // 13. Language menu (globe button)
 // 14. Ask NILO chatbot
 // 15. Flavour picker for packs (one flavour, mixed, or your own split)
+// 16. Food search (Food page): type any famous food, get a flavour
 // =====================================================
 
 
@@ -679,8 +680,8 @@ const meals = {
   "fish":     { dish: "Fried fish", can: "original", name: "Original", c: "o", why: "Clean, cold bubbles wash away the oil and let the fish taste like fish." }
 };
 
-function showMeal(key) {
-  let m = meals[key];
+function showMeal(key, searched) {
+  let m = searched || meals[key];
   if (!m || !document.getElementById("res")) return;
 
   document.getElementById("rt").textContent = t("{dish} goes with {name}", { dish: t(m.dish), name: t(m.name) });
@@ -1407,3 +1408,130 @@ document.getElementById("fp-form").addEventListener("submit", function (event) {
   addToCart(pickerButton, pickerText());
   picker.close();
 });
+
+
+// ----- 16. FOOD SEARCH (Food page) -----
+// Every food belongs to a type (rich, spicy, fried...). Each type has the flavour that goes best with it
+// and the reason why. To add a food, add one line to "foods": its names in English, French, Arabic
+// (and other spellings people type), then its type.
+
+const foodTypes = {
+  rich:    { can: "lemon-mint", why: "Lemon and mint lighten a rich, heavy meal." },
+  tomato:  { can: "karkadeh",   why: "Tart hibiscus cuts through tomato and rich sauce." },
+  spicy:   { can: "mango",      why: "Sweet mango cools down the spice." },
+  fried:   { can: "original",   why: "Clean, cold bubbles wash away the oil." },
+  grilled: { can: "karkadeh",   why: "Hibiscus is the classic partner for smoky grilled food." },
+  street:  { can: "guava",      why: "Soft, fruity guava next to simple, savoury street food." },
+  seafood: { can: "lemon-mint", why: "A lemon fizz does the job of a squeeze of lemon." },
+  sweet:   { can: "original",   why: "Plain bubbles refresh your mouth between sweet bites." }
+};
+
+// [English name, French name, Arabic name, other spellings..., type]
+const foods = [
+  ["Koshary", "Koshari", "كشري", "kushari", "koshari", "tomato"],
+  ["Fatteh", "Fatteh", "فتة", "fatta", "rich"],
+  ["Shawarma", "Chawarma", "شاورما", "shawerma", "spicy"],
+  ["Ta'ameya", "Falafel", "طعمية", "taameya", "falafel", "ta3meya", "street"],
+  ["Ful medames", "Foul", "فول", "foul", "fool", "street"],
+  ["Molokhia", "Mloukhiya", "ملوخية", "molokheya", "mulukhiyah", "rich"],
+  ["Mahshi", "Légumes farcis", "محشي", "mahshy", "stuffed", "tomato"],
+  ["Feteer meshaltet", "Feteer", "فطير", "fetir", "rich"],
+  ["Hawawshi", "Hawawshi", "حواوشي", "hawawshy", "spicy"],
+  ["Liver sandwich", "Foie", "كبدة", "kebda", "liver", "spicy"],
+  ["Macarona bechamel", "Macaronis béchamel", "مكرونة بشاميل", "bechamel", "béchamel", "rich"],
+  ["Kofta", "Kefta", "كفتة", "kofta", "grilled"],
+  ["Kebab", "Kebab", "كباب", "grilled"],
+  ["Grilled chicken", "Poulet grillé", "فراخ مشوية", "grilled chicken", "grilled"],
+  ["Grilled meat", "Viande grillée", "مشويات", "bbq", "barbecue", "grilled"],
+  ["Fried fish", "Poisson frit", "سمك مقلي", "fish", "fried"],
+  ["Shrimp", "Crevettes", "جمبري", "prawns", "seafood"],
+  ["Calamari", "Calamars", "كاليماري", "squid", "fried"],
+  ["Sushi", "Sushi", "سوشي", "seafood"],
+  ["Fried chicken", "Poulet frit", "فراخ مقلية", "kfc", "broasted", "fried"],
+  ["Chicken nuggets", "Nuggets", "ناجتس", "nuggets", "fried"],
+  ["French fries", "Frites", "بطاطس محمرة", "fries", "chips", "fried"],
+  ["Pizza", "Pizza", "بيتزا", "tomato"],
+  ["Pasta", "Pâtes", "مكرونة", "spaghetti", "penne", "tomato"],
+  ["Lasagna", "Lasagnes", "لازانيا", "lasagne", "rich"],
+  ["Burger", "Burger", "برجر", "hamburger", "cheeseburger", "grilled"],
+  ["Hot dog", "Hot-dog", "هوت دوج", "sausage", "grilled"],
+  ["Steak", "Steak", "ستيك", "grilled"],
+  ["Tacos", "Tacos", "تاكوس", "taco", "spicy"],
+  ["Curry", "Curry", "كاري", "spicy"],
+  ["Biryani", "Biryani", "برياني", "spicy"],
+  ["Kabsa", "Kabsa", "كبسة", "mandi", "spicy"],
+  ["Noodles", "Nouilles", "نودلز", "ramen", "chinese", "spicy"],
+  ["Hummus", "Houmous", "حمص", "humus", "street"],
+  ["Salad", "Salade", "سلطة", "street"],
+  ["Sandwich", "Sandwich", "ساندوتش", "street"],
+  ["Kunafa", "Knafeh", "كنافة", "konafa", "kunefe", "sweet"],
+  ["Basbousa", "Basboussa", "بسبوسة", "sweet"],
+  ["Om Ali", "Om Ali", "أم علي", "umm ali", "sweet"],
+  ["Rice pudding", "Riz au lait", "رز بلبن", "roz bel laban", "sweet"],
+  ["Cake", "Gâteau", "كيك", "sweet"],
+  ["Chocolate", "Chocolat", "شوكولاتة", "sweet"],
+  ["Ice cream", "Glace", "آيس كريم", "gelato", "sweet"],
+  ["Pancakes", "Crêpes", "بان كيك", "crepe", "waffle", "sweet"],
+  ["Donut", "Beignet", "دونات", "doughnut", "sweet"]
+];
+
+// Words that tell us the type when the food is not in the list ("spicy noodles", "مقلي"...)
+const typeWords = {
+  spicy:   ["spicy", "hot", "chili", "épicé", "piquant", "حار", "سبايسي"],
+  fried:   ["fried", "crispy", "frit", "مقلي", "مقرمش"],
+  grilled: ["grill", "bbq", "grillé", "مشوي"],
+  sweet:   ["sweet", "dessert", "sucré", "حلو", "حلويات"],
+  seafood: ["fish", "seafood", "poisson", "fruits de mer", "سمك", "سي فود"]
+};
+
+// lower case, no accents, no extra spaces ("Crêpes" → "crepes")
+function plain(text) {
+  return String(text).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+}
+
+function findFood(query) {
+  let q = plain(query);
+  if (q.length < 2) return null;
+  // 1. a food whose name matches
+  for (let f of foods) {
+    let names = f.slice(0, -1).map(plain);
+    if (names.some(function (n) { return n === q; })) return f;
+  }
+  for (let f of foods) {
+    let names = f.slice(0, -1).map(plain);
+    if (names.some(function (n) { return (q.length >= 3 && n.indexOf(q) >= 0) || (n.length >= 3 && q.indexOf(n) >= 0); })) return f;
+  }
+  // 2. a word that gives the type
+  for (let type in typeWords) {
+    if (typeWords[type].some(function (w) { return q.indexOf(plain(w)) >= 0; })) return [query, query, query, type];
+  }
+  return null;
+}
+
+let foodForm = document.getElementById("food-search");
+if (foodForm) {
+  // suggestions under the search box, in the visitor's language
+  let column = lang === "fr" ? 1 : lang === "ar" ? 2 : 0;
+  document.getElementById("fq-list").innerHTML = foods.map(function (f) {
+    return '<option value="' + clean(f[column]) + '">';
+  }).join("");
+
+  foodForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    let query = document.getElementById("fq").value;
+    let msg = document.getElementById("fq-msg");
+    let food = findFood(query);
+    if (!food) {
+      msg.textContent = t("We don't know that dish yet. Try koshary, pizza or sushi.");
+      return;
+    }
+    msg.textContent = "";
+    let type = foodTypes[food[food.length - 1]];
+    let dish = food[column];
+    showMeal(null, { dish: dish, can: type.can, name: flavours[type.can].name, c: type.can === "original" ? "o" : type.can.charAt(0), why: type.why });
+    document.querySelectorAll(".chips button[data-d]").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+    let res = document.getElementById("res");
+    let r = res.getBoundingClientRect();
+    if (r.bottom > window.innerHeight || r.top < 0) res.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "center" });
+  });
+}
