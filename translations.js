@@ -581,4 +581,5 @@ const translations = {
   "Coming soon: Mango vs guava: the great debate": { fr: "Bientôt : Mangue contre goyave : le grand débat", ar: "قريبًا: مانجو ولا جوافة: النقاش الكبير" },
   "Coming soon: Launch day in a supermarket": { fr: "Bientôt : Jour de lancement en supermarché", ar: "قريبًا: يوم الإطلاق في سوبرماركت" },
   "Coming soon: Three ways to serve karkadeh": { fr: "Bientôt : Trois façons de servir le karkadé", ar: "قريبًا: تلات طرق تقدّم بيها الكركديه" },
+  "The five NILO cans: Karkadeh, Mango, Pure, Lemon Mint and Guava": { fr: "Les cinq canettes NILO : Karkadé, Mangue, Pure, Citron menthe et Goyave", ar: "علب نيلو الخمسة: كركديه، مانجو، بيور، ليمون بالنعناع، وجوافة" },
 };

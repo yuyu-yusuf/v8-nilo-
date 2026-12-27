@@ -1350,3 +1350,7 @@ a, button, input, select, textarea, label { touch-action: manipulation; }
 @media (max-width: 600px) { #nav { padding-top: 24px; } #nav .byline { top: 6px; font-size: 10.5px; } }
 .vp .vcan { position: absolute; bottom: 4%; left: 50%; height: 92%; width: auto; max-width: none; transform: translateX(-50%); }
 html[dir=rtl] .vp .vcan { left: 50%; }
+
+/* About: the whole NILO range in one picture */
+.range { max-width: 1100px; margin: 10px auto 30px; padding: 0 5vw; }
+.range img { width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 20px 50px #0008; }
