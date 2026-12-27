@@ -16,6 +16,7 @@
 // 12. Home hero: the cans switch places
 // 13. Language menu (globe button)
 // 14. Ask NILO chatbot
+// 15. Flavour picker for packs (one flavour, mixed, or your own split)
 // =====================================================
 
 
@@ -111,6 +112,7 @@ pages.forEach(function (p, i) {
 // Header: logo, the page links, the language switch, the cart, and (on phones) a Menu button
 // that opens the links full screen.
 document.getElementById("nav").innerHTML =
+  '<span class="byline">' + t("Edited by Yusuf Khaled") + '</span>' +
   '<a href="index.html" class="logo">NILO</a>' +
   '<nav id="site-nav" aria-label="' + t("Main menu") + '">' + navLinks + '</nav>' +
   // Language: one round globe button that opens a small menu (section 13)
@@ -258,9 +260,10 @@ function saveCart(cart) {
 }
 
 // Add a product. The button carries the name and price: data-name="..." data-price="..."
-function addToCart(button) {
+function addToCart(button, flavourText) {
   let cart = getCart();
   let name = button.dataset.name;
+  if (flavourText) name = name + " · " + flavourText;    // e.g. "Carton (24 cans) · Mango"
   let price = Number(button.dataset.price);
 
   let item = cart.find(function (p) { return p.name === name; });
@@ -389,9 +392,16 @@ let lastCart = null;      // what the cart held the last time it was shown (a ne
 
 // Cart item names in the chosen language
 function itemName(name) {
-  let custom = name.match(/^Custom order \((\d+) cartons\)$/);
-  if (custom) return t("Custom order ({c} cartons)", { c: custom[1] });
-  return t(name);
+  let parts = name.split(" · ");                         // "Carton (24 cans) · 12 Mango, 12 Guava"
+  let pack = parts[0];
+  let custom = pack.match(/^Custom order \((\d+) cartons\)$/);
+  pack = custom ? t("Custom order ({c} cartons)", { c: custom[1] }) : t(pack);
+  if (parts.length < 2) return pack;
+  let flavourText = parts[1];
+  for (let key in flavours) {
+    flavourText = flavourText.split(flavours[key].name).join(t(flavours[key].name));
+  }
+  return pack + " · " + flavourText;
 }
 function translatePriceOrSame(text) {
   return translatePrice(text) || text;
@@ -601,7 +611,10 @@ const flavours = {
     text: "Sharp lemon with a cool wave of fresh mint. It is the lightest, most refreshing flavour in the range and the fizziest." },
   "guava": { name: "Guava", tag: "Sweet and very Egyptian.", colour: "#b5d334", taste: [4, 1, 3],
     food: { kcal: 30, carbs: 11, sugar: 4, fibre: 6 },
-    text: "The aroma of a fresh guava juice stand in a can. Sweet, floral and fruity, with the softest fizz of the four." }
+    text: "The aroma of a fresh guava juice stand in a can. Sweet, floral and fruity, with the softest fizz of the four." },
+  "original": { name: "Original", tag: "Pure Nile water, sparkling.", colour: "#7fd8ff", taste: [1, 0, 5],
+    food: { kcal: 5, carbs: 6, sugar: 0, fibre: 6 },
+    text: "The Nile in a can: clear sparkling water with prebiotic fibre. No flavour, no sugar, just clean bubbles that are good for your gut." }
 };
 
 function pickFlavour(key) {
@@ -663,7 +676,7 @@ const meals = {
   "shawarma": { dish: "Shawarma", can: "mango", name: "Mango", c: "m", why: "Sweet mango balances the spice and the garlic sauce." },
   "taameya":  { dish: "Ta'ameya sandwich", can: "guava", name: "Guava", c: "g", why: "Soft, fruity guava next to crunchy, herby falafel." },
   "grill":    { dish: "Grilled meat", can: "karkadeh", name: "Karkadeh", c: "k", why: "Hibiscus is the classic partner for smoky, fatty grilled meat." },
-  "fish":     { dish: "Fried fish", can: "lemon-mint", name: "Lemon Mint", c: "l", why: "A sharp lemon fizz does the job of a squeeze of lemon." }
+  "fish":     { dish: "Fried fish", can: "original", name: "Original", c: "o", why: "Clean, cold bubbles wash away the oil and let the fish taste like fish." }
 };
 
 function showMeal(key) {
@@ -737,6 +750,7 @@ function calculate() {
   let button = document.getElementById("calc-add");
   button.dataset.name = "Custom order (" + cartons + " cartons)";
   button.dataset.price = total;
+  button.dataset.cans = cans;
 }
 
 
@@ -747,7 +761,8 @@ document.addEventListener("click", function (event) {
   let el = event.target;
 
   let add = el.closest(".add");
-  if (add) addToCart(add);
+  if (add && add.dataset.cans) openFlavourPicker(add);   // packs: choose flavours first (section 15)
+  else if (add) addToCart(add);
 
   let qty = el.closest(".qty button");
   if (qty) changeQty(qty.dataset.name, Number(qty.dataset.amount));
@@ -1093,8 +1108,8 @@ document.addEventListener("keydown", function (event) {
 // tap a question, or type your own and it finds the closest one by its keywords.
 // If nothing matches, it offers to send the question to NILO's email (Formspree, like the contact form).
 const botAnswers = [
-  { q: "Which flavours do you have?", a: "Four: Karkadeh, Mango, Lemon Mint and Guava. Two Ramadan flavours are coming soon.",
-    keys: ["flavour", "flavor", "taste", "karkadeh", "mango", "guava", "lemon", "saveur", "goût", "نكه", "طعم"] },
+  { q: "Which flavours do you have?", a: "Five: Karkadeh, Mango, Lemon Mint, Guava and Original, our plain sparkling water with prebiotic fibre. Two Ramadan flavours are coming soon.",
+    keys: ["flavour", "flavor", "taste", "karkadeh", "mango", "guava", "lemon", "original", "water", "saveur", "goût", "نكه", "طعم"] },
   { q: "How much does a can cost?", a: "A single can is 45 EGP. By the carton it is 36 EGP per can, and it drops to 27 EGP per can for a full pallet.",
     keys: ["price", "cost", "how much", "egp", "cheap", "prix", "combien", "coût", "سعر", "بكام", "كام", "تمن"] },
   { q: "How do I order?", a: "Add cans or packs to your cart on the Shop page, then send the order request with your phone and address. We call you to confirm.",
@@ -1111,7 +1126,7 @@ const botAnswers = [
     keys: ["where", "store", "shop near", "supermarket", "où", "magasin", "فين", "منين", "محل", "سوبرماركت"] },
   { q: "What is the smallest wholesale order?", a: "One carton of 24 cans. Prices fall for shelf packs (240 cans), half pallets (1,200) and full pallets (2,400).",
     keys: ["wholesale", "carton", "pallet", "bulk", "minimum", "gros", "palette", "جملة", "كرتونة", "باليت"] },
-  { q: "Can I mix flavours in one order?", a: "Yes. Tell us the split when we confirm your order, for example 40% Mango and 20% each of the others.",
+  { q: "Can I mix flavours in one order?", a: "Yes. When you add a pack to your cart, choose one flavour, a mix of all five, or your own split, for example 12 Mango and 12 Guava.",
     keys: ["mix", "different", "mélanger", "mélange", "أخلط", "اخلط", "مشكل"] },
   { q: "Do you give invoices and credit terms?", a: "Every order gets an invoice. Credit terms are available for repeat supermarket and supplier accounts. Ask us when you request a quote.",
     keys: ["invoice", "credit", "pay later", "facture", "crédit", "فاتورة", "تسهيلات", "آجل"] },
@@ -1283,3 +1298,112 @@ if (calcInput) {
   calcInput.addEventListener("input", calculate);
   calculate();
 }
+
+
+// ----- 15. FLAVOUR PICKER FOR PACKS -----
+// When you add a carton, a pallet or a custom order, a small window asks which flavours you want:
+//   one flavour, a mix of all five (shared out as evenly as possible), or your own split.
+// The choice is added to the cart line, e.g. "Carton (24 cans) · 12 Mango, 12 Guava",
+// so it also shows in the order email.
+
+const flavourKeys = Object.keys(flavours);
+let pickerButton = null;          // the "Add to cart" button that opened the picker
+
+document.body.insertAdjacentHTML("beforeend",
+  '<dialog id="fpick" class="fpick" aria-labelledby="fp-h">' +
+    '<form method="dialog" id="fp-form">' +
+      '<h3 id="fp-h">' + t("Choose your flavours") + '</h3>' +
+      '<p class="fp-sub" id="fp-sub"></p>' +
+      '<fieldset class="fp-modes"><legend>' + t("How do you want your cans?") + '</legend>' +
+        '<label><input type="radio" name="fpm" value="one" checked> ' + t("One flavour") + '</label>' +
+        '<label><input type="radio" name="fpm" value="mix"> ' + t("Mixed (all 5 flavours)") + '</label>' +
+        '<label><input type="radio" name="fpm" value="split"> ' + t("Choose my split") + '</label>' +
+      '</fieldset>' +
+      '<div class="fp-one"><label for="fp-flav">' + t("Flavour") + '</label><select id="fp-flav">' +
+        flavourKeys.map(function (k) { return '<option value="' + k + '">' + t(flavours[k].name) + '</option>'; }).join("") +
+      '</select></div>' +
+      '<div class="fp-split" hidden>' +
+        flavourKeys.map(function (k) {
+          return '<label class="fp-row" style="--c:' + flavours[k].colour + '"><span>' + t(flavours[k].name) + '</span>' +
+                 '<input type="number" min="0" step="1" value="0" data-k="' + k + '" inputmode="numeric"></label>';
+        }).join("") +
+      '</div>' +
+      '<p class="fp-mixlist" hidden></p>' +
+      '<p class="fp-left" id="fp-left" aria-live="polite"></p>' +
+      '<div class="fp-actions"><button type="button" class="btn alt" id="fp-cancel">' + t("Cancel") + '</button>' +
+        '<button type="submit" class="btn" id="fp-ok">' + t("Add to cart") + '</button></div>' +
+    '</form>' +
+  '</dialog>');
+
+const picker = document.getElementById("fpick");
+
+// Share a number of cans between the five flavours as evenly as possible
+function mixedSplit(cans) {
+  let each = Math.floor(cans / flavourKeys.length);
+  let extra = cans % flavourKeys.length;
+  return flavourKeys.map(function (k, i) { return each + (i < extra ? 1 : 0); });
+}
+
+function pickerMode() {
+  return picker.querySelector("input[name=fpm]:checked").value;
+}
+
+// The flavour text that goes into the cart, always in English (the email stays readable)
+function pickerText() {
+  let cans = Number(pickerButton.dataset.cans);
+  let mode = pickerMode();
+  if (mode === "one") return flavours[document.getElementById("fp-flav").value].name;
+  let counts = mode === "mix" ? mixedSplit(cans)
+             : flavourKeys.map(function (k) { return Number(picker.querySelector('[data-k="' + k + '"]').value) || 0; });
+  let parts = [];
+  flavourKeys.forEach(function (k, i) { if (counts[i] > 0) parts.push(counts[i] + " " + flavours[k].name); });
+  return parts.join(", ");
+}
+
+// Show the right part of the window and check the split adds up
+function updatePicker() {
+  let cans = Number(pickerButton.dataset.cans);
+  let mode = pickerMode();
+  picker.querySelector(".fp-one").hidden = mode !== "one";
+  picker.querySelector(".fp-split").hidden = mode !== "split";
+  let mixList = picker.querySelector(".fp-mixlist");
+  mixList.hidden = mode !== "mix";
+  if (mode === "mix") mixList.textContent = itemName("x · " + pickerText()).replace(/^x · /, "");
+
+  let left = document.getElementById("fp-left");
+  let ok = document.getElementById("fp-ok");
+  ok.disabled = false;
+  left.textContent = "";
+  if (mode === "split") {
+    let chosen = 0;
+    for (let input of picker.querySelectorAll(".fp-split input")) chosen += Math.max(0, Math.floor(Number(input.value) || 0));
+    if (chosen < cans) left.textContent = t("{n} of {total} cans left to choose", { n: num(cans - chosen), total: num(cans) });
+    else if (chosen > cans) left.textContent = t("Too many: remove {n} cans", { n: num(chosen - cans) });
+    else left.textContent = t("All {total} cans chosen ✓", { total: num(cans) });
+    left.className = "fp-left" + (chosen === cans ? " done" : "");
+    ok.disabled = chosen !== cans;
+  }
+}
+
+function openFlavourPicker(button) {
+  if (Number(button.dataset.cans) < 1) return;
+  pickerButton = button;
+  picker.querySelector('input[value="one"]').checked = true;      // every pack starts with "One flavour"
+  document.getElementById("fp-sub").textContent = itemName(button.dataset.name) + " · " + num(Number(button.dataset.cans)) + " " + t("cans");
+  // start the split with the whole pack in the first flavour, so it already adds up
+  let inputs = picker.querySelectorAll(".fp-split input");
+  inputs.forEach(function (input, i) { input.value = i === 0 ? button.dataset.cans : 0; input.max = button.dataset.cans; });
+  updatePicker();
+  picker.showModal();
+}
+
+picker.addEventListener("input", updatePicker);
+picker.addEventListener("change", updatePicker);
+document.getElementById("fp-cancel").addEventListener("click", function () { picker.close(); });
+picker.addEventListener("click", function (event) { if (event.target === picker) picker.close(); });   // click outside
+document.getElementById("fp-form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  if (document.getElementById("fp-ok").disabled) return;
+  addToCart(pickerButton, pickerText());
+  picker.close();
+});

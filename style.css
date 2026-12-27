@@ -100,17 +100,17 @@ background:radial-gradient(60% 70% at 78% 45%,#ff4f7b40,#0000 70%),radial-gradie
 #cart-msg,#form-msg{color:var(--mint);font-weight:600}
 .cartbox .btn{width:100%}
 
-/* ================= ABOUT: editorial serif on pale Nile green ================= */
-[data-page=about]{--glow:#2ec4a645;--ac:var(--mint);font-family:Fraunces,Georgia,serif;font-size:18px}
+/* ================= ABOUT ================= */
+[data-page=about]{--glow:#2ec4a645;--ac:var(--mint)}
 .ab-hero{display:grid;grid-template-columns:1fr 1fr;min-height:70vh;align-items:center;gap:40px;padding:20px 5vw 60px}
-.ab-hero h1{font:600 clamp(44px,7vw,92px)/1 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.ab-hero h1{font:400 clamp(44px,7vw,92px)/1.05 Anton,Impact,sans-serif;letter-spacing:.5px}
 .ab-hero .river{height:60vh;border-radius:300px 300px 0 0;background:linear-gradient(#2ec4a6,#0f7a60 55%,#0d0b1f);display:flex;align-items:flex-end;justify-content:center;font-size:14px;overflow:hidden}
 .ab-hero .can{margin-bottom:-2em;font-size:15px;transform:rotate(-8deg)}
 .story{max-width:680px;margin:0 auto;padding:30px 5vw 60px;line-height:1.8}
-.story p:first-child::first-letter{font:600 4.4em/.8 Fraunces,serif;float:left;padding:.08em .12em 0 0;color:var(--pink)}
+.story p:first-child::first-letter{font:400 4.4em/.8 Anton,sans-serif;float:left;padding:.08em .12em 0 0;color:var(--pink)}
 .beliefs{background:#ffffff0d;color:#fff;padding:70px 5vw}
 .beliefs .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
-.beliefs h3{font:600 26px Fraunces,serif;margin-bottom:8px;color:#ffd166}.beliefs p{margin:0;opacity:.85}
+.beliefs h3{font:400 26px Anton,sans-serif;margin-bottom:8px;color:#ffd166}.beliefs p{margin:0;opacity:.85}
 
 /* ================= BLOG: sunny magazine, one big lead story ================= */
 [data-page=blog]{--glow:#ffb7033d;--ac:var(--sun)}
@@ -1146,3 +1146,56 @@ html[lang=ar] .bot-head b { font-family: Cairo, sans-serif; font-weight: 800; }
   .b2b .wh-img, .b2b img { max-height: 190px; width: 100%; object-fit: cover; }
 }
 #calc-out b { animation: none; }
+
+
+/* ================= DOCTOR'S CHANGES (Dec 2026) ================= */
+/* "Edited by Yusuf Khaled" in the top right corner of every page */
+#nav { padding-top: 20px; padding-bottom: 8px; }
+#nav .byline { position: absolute; top: 4px; inset-inline-end: 5vw; font-size: 11px; letter-spacing: .4px; color: #ffffffc2; pointer-events: none; }
+
+/* Pack story: every price is easy to read, the one you are on is a yellow pill */
+.ps-steps li { color: #fff; background: #0d0b1fd9; border: 1px solid #ffffff4d; border-radius: 12px; padding: 6px 12px; }
+.ps-steps li.past { color: #fff; }
+.ps-steps li.on { color: #0d0b1f; background: var(--sun); border-color: var(--sun); }
+.ps-steps li.on b { transform: none; }
+.ps-steps::before { color: #fff; font-weight: 600; }
+
+/* The Original flavour: clear Nile blue */
+.pimg[src*="original"] { --cut: 92%; -webkit-mask-image: linear-gradient(#000 calc(var(--cut) - 2.5%), #0000 var(--cut)); mask-image: linear-gradient(#000 calc(var(--cut) - 2.5%), #0000 var(--cut)); }
+.result.o { --g: #7fd8ff88; }
+@media (min-width: 1000px) { .retail .grid4 { grid-template-columns: repeat(5, 1fr); gap: 18px; } }
+
+/* About: brands with the same idea */
+.peers { max-width: 1100px; margin: 0 auto; padding: 40px 5vw 70px; text-align: center; }
+.peers-lead, .peers-end { max-width: 720px; margin: 10px auto 26px; color: var(--mut); }
+.peers-end { margin-top: 26px; color: #fff; font-weight: 600; }
+.peer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; text-align: start; }
+.peer { background: #ffffff10; border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+.peer h3 { font-size: 26px; }
+.peer-where { margin: 4px 0 10px; font-size: 13px; font-weight: 600; color: var(--mint); }
+.peer p:last-child { margin: 0; font-size: 15px; }
+
+/* Flavour picker for packs */
+.fpick { width: min(440px, 92vw); max-height: 90vh; overflow: auto; padding: 26px; border: 1px solid #ffffff33; border-radius: 22px; background: #16132e; color: #fff; }
+.fpick::backdrop { background: #000000b3; }
+.fpick h3 { font-size: 30px; }
+.fp-sub { margin: 4px 0 16px; color: var(--mut); }
+.fp-modes { border: 0; padding: 0; margin: 0 0 16px; display: grid; gap: 8px; }
+.fp-modes legend { font-weight: 600; margin-bottom: 8px; }
+.fp-modes label { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid #ffffff33; border-radius: 12px; cursor: pointer; }
+.fp-modes label:has(input:checked) { border-color: var(--sun); background: #ffd16614; }
+.fp-modes input { accent-color: var(--sun); width: 18px; height: 18px; }
+.fp-one { display: grid; gap: 6px; }
+.fp-one select, .fp-row input { font: inherit; color: #fff; background: #0d0b1f; border: 1px solid #ffffff4d; border-radius: 10px; padding: 10px 12px; }
+.fp-split { display: grid; gap: 8px; }
+.fp-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.fp-row span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--c); margin-inline-end: 8px; vertical-align: middle; }
+.fp-row input { width: 110px; text-align: end; }
+.fp-mixlist { margin: 0; padding: 12px 14px; border-radius: 12px; background: #ffffff10; }
+.fp-left { min-height: 1.4em; margin: 12px 0 0; font-weight: 600; color: var(--sun); }
+.fp-left.done { color: var(--mint); }
+.fp-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; flex-wrap: wrap; }
+#fp-ok:disabled { opacity: .45; cursor: not-allowed; }
+html[lang=ar] .fpick h3, html[lang=ar] .peer h3 { font-family: Cairo, sans-serif; font-weight: 800; }
+button, input, select, textarea { font-family: inherit; }
+.fp-one[hidden], .fp-split[hidden], .fp-mixlist[hidden] { display: none; }
