@@ -593,4 +593,6 @@ const translations = {
   "0 g": { fr: "0 g", ar: "0 جم" },
   "6 g": { fr: "6 g", ar: "6 جم" },
   "330 ml": { fr: "330 ml", ar: "330 مل" },
+  "Edited by:": { fr: "Édité par :", ar: "تحرير:" },
+  "– Year 1": { fr: "– 1re année", ar: "– سنة أولى" },
 };

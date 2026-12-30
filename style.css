@@ -1384,3 +1384,7 @@ html[lang=ar] .ab2-hero h1, html[lang=ar] .fact b, html[lang=ar] .belief h3 { fo
   .ab2-grid { grid-template-columns: 1fr; }
 }
 .ab2-story h2 { position: static; }
+
+/* Home: credit above the rotating cans, on the right */
+.hero-credit { margin: 0 0 6px; text-align: end; font-size: 14px; color: #ffffffcc; letter-spacing: .3px; }
+.hero-credit b { color: #fff; font-weight: 600; }
